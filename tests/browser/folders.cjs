@@ -1,0 +1,26 @@
+const {run}=require('./fixture.cjs');
+run(async ({page,assert,plans,errors,folders})=>{
+await page.goto('http://localhost/');
+const row=name=>page.locator('tr.entry').filter({hasText:name});
+for(const name of ['Source','Inner','Dest','Child','Target','Nested']) await page.getByRole('button',{name:'Expand '+name,exact:true}).click();
+await row('one').dragTo(row('Child'));
+await page.locator('tbody').first().getByText('one',{exact:true}).waitFor();
+await page.waitForFunction(()=>document.querySelector('tbody').innerText.indexOf('one')>document.querySelector('tbody').innerText.indexOf('Child'));
+assert.deepEqual(plans[0].paths,['Source/Inner/one']);assert.equal(plans[0].targetPath,'Dest/Child');
+await row('two').click();await row('other').click({modifiers:['Meta']});
+await row('two').dragTo(row('Nested'));
+await page.locator('tbody').last().getByText('two',{exact:true}).waitFor();
+assert.deepEqual(plans[1].paths,['Source/Inner/two','Source/other']);assert.equal(plans[1].targetPath,'Target/Nested');
+await row('Source').dragTo(row('Inner'));
+assert.equal(plans.length,2);
+await page.getByRole('button',{name:'Collapse Child',exact:true}).click();
+await row('Inner').dragTo(row('Child'));
+await page.getByRole('button',{name:'Expand Child',exact:true}).waitFor();
+await page.waitForFunction(()=>!document.querySelector('tbody').innerText.includes('Inner'));
+await page.getByRole('button',{name:'Expand Child',exact:true}).click();
+await row('Inner').waitFor();
+assert.deepEqual(plans[2].paths,['Source/Inner']);
+assert.equal(plans[2].targetPath,'Dest/Child');
+console.log('PASS nested folder to collapsed folder');
+assert.deepEqual(errors,[]);console.log('PASS nested move, cross-pane multiselect copy, preserved expansions, blocked descendant drop');
+});

@@ -1,0 +1,23 @@
+850 [ 789, 789, 'auto' ]
+779 [ 765, 789, 'auto' ]
+node:internal/process/promises:394
+    triggerUncaughtException(err, true /* fromPromise */);
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+true !== false
+
+    at /Users/leon.li/Documents/Codex/2026-12-26/hi/tests/browser/shortcuts-height.cjs:17:10
+    at runNextTicks (node:internal/process/task_queues:65:5)
+    at process.processImmediate (node:internal/timers:473:9)
+    at process.callbackTrampoline (node:internal/async_hooks:130:17)
+    at async exports.run (/Users/leon.li/Documents/Codex/2026-12-26/hi/tests/browser/fixture.cjs:33:1) {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: true,
+  expected: false,
+  operator: 'strictEqual'
+}
+
+Node.js v23.11.0

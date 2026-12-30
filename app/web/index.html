@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DuoStation</title><link rel="stylesheet" href="style.css"></head>
+<body>
+  <header><div class="preview-title"><img src="duostation-icon.png" alt=""><strong>DuoStation</strong></div><div class="preview-actions"><button id="dsm-session" type="button" hidden>Sign in to DSM</button></div></header>
+  <main id="panes"></main>
+  <template id="pane-template"><section class="pane"><div class="toolbar"><button class="sidebar-toggle toolbar-action" title="Show or hide sidebar" aria-label="Show or hide sidebar" aria-expanded="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/></svg></button><button class="bookmark-button toolbar-action" aria-expanded="false" title="Bookmarks" aria-label="Bookmarks"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg></button><select aria-label="Location"></select><button class="up toolbar-action" title="Go to parent folder" aria-label="Go to parent folder"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6"/></svg></button><button class="refresh toolbar-action" title="Refresh both panes" aria-label="Refresh both panes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M5.5 9a7 7 0 0 1 12-2L20 12M4 12l2.5 5a7 7 0 0 0 12-2"/></svg></button><span class="count" aria-live="polite"></span></div><div class="pane-content"><aside class="sidebar">
+      <section class="bookmarks" aria-label="Bookmarks" hidden>
+        <div class="bookmark-heading"><strong>Bookmarks</strong><button class="bookmark-add" data-shortcut-hint="D" aria-keyshortcuts="Shift+D" aria-label="Bookmark current folder" title="Bookmark current folder"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10"/><path d="M8 3v10"/></svg></button></div>
+        <ul></ul>
+      </section>
+      <div class="folder-tree" role="group" aria-label="Folder tree"></div>
+    </aside>
+    <div class="tree-divider" role="separator" tabindex="0" aria-label="Folder tree width" aria-orientation="vertical" aria-valuemin="100" aria-valuenow="240" title="Drag to resize · Double-click to reset"></div>
+    <div class="listing"><div class="message" aria-live="polite"></div><div class="comparison" hidden><span aria-live="polite"></span><label><input type="checkbox"> Include subfolders</label></div><div class="file-scroll"><table><colgroup><col style="width:72%"><col></colgroup><tbody></tbody></table></div></div></div>
+    <footer class="pane-status">
+      <button class="compare-button" title="Compare open folders" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M8 5H3v14h5M16 5h5v14h-5"/></svg>Compare</button>
+      <span class="selected-total" aria-live="polite"></span>
+      <button type="button" class="folder-total"></button>
+      <span class="disk-free"></span>
+      <div class="status-actions">
+        <button type="button" class="theme-button" data-shortcut-hint="T" aria-keyshortcuts="Shift+T" aria-label="Themes" title="Themes" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 2 2 0 0 0 1.5-3.3A2.2 2.2 0 0 1 15 14h2a4 4 0 0 0 4-4c0-4-4-7-9-7Z"/><g fill="currentColor" stroke="none"><circle cx="7" cy="12" r="1.35"/><circle cx="9.5" cy="8" r="1.35"/><circle cx="14" cy="7" r="1.35"/><circle cx="17" cy="10" r="1.35"/></g></svg></button>
+        <button type="button" class="dotfiles-toggle" data-shortcut-hint="." aria-keyshortcuts="Shift+." aria-label="Show hidden and system items" title="Show hidden and system items" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button>
+        <button type="button" class="maintenance-button" data-shortcut-hint="," aria-keyshortcuts="Shift+," aria-label="Maintenance" title="Maintenance" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3h4l.7 2.5 1.8 1 2.5-.7 2 3.4-1.8 1.9v2L21 15l-2 3.4-2.5-.7-1.8 1L14 21h-4l-.7-2.3-1.8-1-2.5.7L3 15l1.8-1.9v-2L3 9.2l2-3.4 2.5.7 1.8-1z"/><circle cx="12" cy="12" r="3"/></svg></button>
+      </div>
+    </footer>
+  </section></template>
+  <menu id="context-menu" class="context-menu" aria-label="File actions">
+    <li data-context="entry" class="sync-action"><button type="button" title="Synchronize selection"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18m-4-4 4 4-4 4M21 17H3m4-4-4 4 4 4"/></svg><span class="action-label">Sync</span></button></li>
+    <li class="wrap-action" hidden><button type="button" title="Move selected files and folders into a new folder"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M12 10v7m-3-3 3 3 3-3"/></svg><span class="action-label">Wrap</span></button></li>
+    <li data-context="entry" class="rename-action"><button type="button" title="Rename selected item"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5 4 4M4 20l4-1L20 7a2.8 2.8 0 0 0-4-4L4 15z"/></svg><span class="action-label">Rename</span></button></li>
+    <li data-context="empty" class="new-folder-action" hidden><button type="button" title="Create a folder here"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M12 11v6m-3-3h6"/></svg><span class="action-label">New Folder</span></button></li>
+    <li data-context="empty" hidden><button type="button" title="Paste into this folder"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="13" height="16" rx="2"/><path d="M9 5V3h7v2M9 10h7M9 14h7"/></svg><span class="action-label">Paste</span></button></li>
+    <li data-context="entry"><button type="button" title="Copy selected items"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="11" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"/></svg><span class="action-label">Copy</span></button></li>
+    <li data-context="entry"><button type="button" title="Cut selected items for moving"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><path d="m8 8 12 12M8 16 20 4"/></svg><span class="action-label">Cut</span></button></li>
+    <li class="bookmark-action" hidden><button type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg><span class="action-label">Add to bookmark</span></button></li>
+    <li data-context="entry" class="destructive-action"><button type="button" title="Permanently delete selected items"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5m4-5v5"/></svg><span class="action-label">Delete</span></button></li>
+  </menu>
+  <dialog id="themes-dialog" aria-labelledby="themes-title">
+    <div class="shortcuts-header"><h2 id="themes-title">Themes</h2><button type="button" class="shortcuts-close" aria-label="Close themes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <div class="theme-grid" role="radiogroup" aria-labelledby="themes-title">
+      <label><input type="radio" name="theme" value="dsm">DSM</label>
+      <label><input type="radio" name="theme" value="sand">Wild Sand</label>
+      <label><input type="radio" name="theme" value="travertine">Travertine</label>
+      <label><input type="radio" name="theme" value="linen">Linen</label>
+      <label><input type="radio" name="theme" value="koi">Koi</label>
+      <label><input type="radio" name="theme" value="citron">Citron</label>
+      <label><input type="radio" name="theme" value="bauhaus">Bauhaus</label>
+      <label><input type="radio" name="theme" value="alone">Alone</label>
+      <label><input type="radio" name="theme" value="flcl">FLCL</label>
+      <label><input type="radio" name="theme" value="forest">Forest</label>
+      <label><input type="radio" name="theme" value="crimson">Crimson</label>
+      <label><input type="radio" name="theme" value="midnight">Midnight</label>
+    </div>
+  </dialog>
+  <template id="theme-preview">
+    <svg class="theme-preview" viewBox="0 0 260 102" aria-hidden="true">
+      <rect width="260" height="102" fill="var(--canvas)"/>
+      <g id="preview-pane">
+        <rect width="128" height="102" fill="var(--surface)"/>
+        <rect width="43" y="22" height="80" fill="var(--sidebar)"/>
+        <rect width="128" height="22" fill="var(--toolbar)"/>
+        <rect x="6" y="7" width="45" height="10" rx="2" fill="var(--path)" stroke="var(--line)"/>
+        <path d="M60 12h3m6 0h3m6 0h3m26 0h13" stroke="var(--muted)" stroke-width="3" stroke-linecap="round"/>
+        <path d="M48 44h75m-75 26h75" stroke="var(--row-alternate)" stroke-width="12"/>
+        <rect x="4" y="29" width="35" height="11" rx="2" fill="var(--selected)"/>
+        <path d="M10 34.5h19" stroke="white" stroke-width="3" stroke-linecap="round"/>
+        <path d="M10 48h15m-15 13h22m-22 13h12" stroke="var(--muted)" stroke-width="3" stroke-linecap="round"/>
+        <path d="M53 31h38m-38 13h29m-29 13h45m-45 13h33m-33 13h39" stroke="var(--folder)" stroke-width="3" stroke-linecap="round"/>
+        <path d="M112 31h6m-6 13h6m-6 13h6m-6 13h6m-6 13h6" stroke="var(--muted)" stroke-width="3" stroke-linecap="round"/>
+      </g>
+      <use href="#preview-pane" x="132"/>
+      <rect width="128" height="3" fill="var(--pane-indicator, var(--accent))"/>
+    </svg>
+  </template>
+  <dialog id="shortcuts-dialog" aria-labelledby="shortcuts-title">
+    <div class="shortcuts-header"><h2 id="shortcuts-title">Keyboard shortcuts</h2><button type="button" class="shortcuts-close" aria-label="Close keyboard shortcuts" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <div class="shortcuts-content">
+      <section><h3>Views and panes</h3><dl>
+        <div><dt>Detailed view</dt><dd><kbd>Shift</kbd><span>+</span><kbd>1</kbd></dd></div>
+        <div><dt>List view</dt><dd><kbd>Shift</kbd><span>+</span><kbd>2</kbd></dd></div>
+        <div><dt>Even split</dt><dd><kbd>Shift</kbd><span>+</span><kbd>E</kbd></dd></div>
+        <div><dt>Single pane</dt><dd><kbd>Shift</kbd><span>+</span><kbd>S</kbd></dd></div>
+        <div><dt>Refresh both panes</dt><dd><kbd>Shift</kbd><span>+</span><kbd>R</kbd></dd></div>
+        <div><dt>Toggle sidebar</dt><dd><kbd>Shift</kbd><span>+</span><kbd>Z</kbd></dd></div>
+        <div><dt>Toggle bookmarks</dt><dd><kbd>Shift</kbd><span>+</span><kbd>X</kbd></dd></div>
+        <div><dt>Show or hide hidden files</dt><dd><kbd>Shift</kbd><span>+</span><kbd>.</kbd></dd></div>
+        <div><dt>Focus left pane</dt><dd><kbd>Shift</kbd><span>+</span><kbd>[</kbd></dd></div>
+        <div><dt>Focus right pane</dt><dd><kbd>Shift</kbd><span>+</span><kbd>]</kbd></dd></div>
+        <div><dt>Search current folder</dt><dd><kbd>/</kbd></dd></div>
+        <div><dt>Transfer history</dt><dd><kbd>Shift</kbd><span>+</span><kbd>H</kbd></dd></div>
+        <div><dt>Choose theme</dt><dd><kbd>Shift</kbd><span>+</span><kbd>T</kbd></dd></div>
+        <div><dt>Show shortcuts</dt><dd><kbd>Shift</kbd><span>+</span><kbd>/</kbd></dd></div>
+      </dl></section>
+      <section><h3>Navigation and selection</h3><dl>
+        <div><dt>Move selection</dt><dd><kbd>↑</kbd><kbd>↓</kbd></dd></div>
+        <div><dt>Extend selection</dt><dd><kbd>Shift</kbd><span>+</span><kbd>↑</kbd><kbd>↓</kbd></dd></div>
+        <div><dt>First or last item</dt><dd><kbd>Option</kbd><span>/</span><kbd>Alt</kbd><span>+</span><kbd>↑</kbd><kbd>↓</kbd></dd></div>
+        <div><dt>Quick Look</dt><dd><kbd>Space</kbd></dd></div>
+        <div><dt>Open folder or media</dt><dd><kbd>⌘</kbd><span>/</span><kbd>Ctrl</kbd><span>+</span><kbd>↓</kbd></dd></div>
+        <div><dt>Parent folder</dt><dd><kbd>⌘</kbd><span>/</span><kbd>Ctrl</kbd><span>+</span><kbd>↑</kbd></dd></div>
+        <div><dt>Expand/collapse (Detailed &amp; tree)<br>Move columns (List)</dt><dd><kbd>←</kbd><kbd>→</kbd></dd></div>
+        <div><dt>Switch tree and file list</dt><dd><kbd>Tab</kbd><span>/</span><kbd>Shift</kbd><span>+</span><kbd>Tab</kbd></dd></div>
+        <div><dt>Jump to a name</dt><dd>Type its first letters</dd></div>
+        <div><dt>Toggle current folder bookmark</dt><dd><kbd>Shift</kbd><span>+</span><kbd>D</kbd></dd></div>
+        <div><dt>Select all</dt><dd><kbd>⌘</kbd><span>/</span><kbd>Ctrl</kbd><span>+</span><kbd>A</kbd></dd></div>
+        <div><dt>Select a range</dt><dd><kbd>Shift</kbd><span>+ click</span></dd></div>
+        <div><dt>Toggle an item</dt><dd><kbd>⌘</kbd><span>/</span><kbd>Ctrl</kbd><span>+ click</span></dd></div>
+      </dl></section>
+      <section><h3>File actions</h3><dl>
+        <div><dt>Copy</dt><dd><kbd>⌘</kbd><span>/</span><kbd>Ctrl</kbd><span>+</span><kbd>C</kbd></dd></div>
+        <div><dt>Cut</dt><dd><kbd>⌘</kbd><span>/</span><kbd>Ctrl</kbd><span>+</span><kbd>X</kbd></dd></div>
+        <div><dt>Paste</dt><dd><kbd>⌘</kbd><span>/</span><kbd>Ctrl</kbd><span>+</span><kbd>V</kbd></dd></div>
+        <div><dt>Undo rename or same-disk move</dt><dd><kbd>⌘</kbd><span>/</span><kbd>Ctrl</kbd><span>+</span><kbd>Z</kbd></dd></div>
+        <div><dt>Rename</dt><dd><kbd>Enter</kbd><span>/</span><kbd>F2</kbd></dd></div>
+        <div><dt>New folder</dt><dd><kbd>Ctrl</kbd><span>+</span><kbd>Shift</kbd><span>+</span><kbd>N</kbd></dd></div>
+        <div><dt>Wrap selection</dt><dd><kbd>Ctrl</kbd><span>+</span><kbd>⌘</kbd><span>+</span><kbd>N</kbd></dd></div>
+        <div><dt>Show delete confirmation</dt><dd><kbd>Delete</kbd></dd></div>
+        <div><dt>Switch copy/move while dragging</dt><dd><kbd>Ctrl</kbd><span>+ drag</span></dd></div>
+      </dl></section>
+      <section><h3>Search and dialogs</h3><dl>
+        <div><dt>Maintenance</dt><dd><kbd>Shift</kbd><span>+</span><kbd>,</kbd></dd></div>
+        <div><dt>Focus search results</dt><dd><kbd>Tab</kbd></dd></div>
+        <div><dt>First search result</dt><dd><kbd>↓</kbd></dd></div>
+        <div><dt>Clear search and return to list</dt><dd><kbd>Esc</kbd></dd></div>
+        <div><dt>Choose a theme</dt><dd><kbd>←</kbd><kbd>↑</kbd><kbd>↓</kbd><kbd>→</kbd></dd></div>
+        <div><dt>Keep theme and close</dt><dd><kbd>Enter</kbd></dd></div>
+        <div><dt>Save rename</dt><dd><kbd>Enter</kbd></dd></div>
+        <div><dt>Cancel rename or close menu</dt><dd><kbd>Esc</kbd></dd></div>
+        <div><dt>Dismiss idle dialog</dt><dd><kbd>Esc</kbd></dd></div>
+      </dl></section>
+    </div>
+  </dialog>
+  <dialog id="delete-dialog" aria-labelledby="delete-title" aria-describedby="delete-warning">
+    <form method="dialog">
+      <h2 id="delete-title"></h2>
+      <ul></ul>
+      <p id="delete-warning">This permanently deletes the selection, including everything inside selected folders. It skips the recycle bin and cannot be undone.</p>
+      <div><button type="button" class="cancel" autofocus>Cancel</button><button type="submit">Delete permanently</button></div>
+    </form>
+  </dialog>
+  <dialog id="dsm-login">
+    <form>
+      <h2>Sign in to DSM</h2>
+      <label>Username <input name="username" autocomplete="username" required></label>
+      <label>Password <input name="password" type="password" autocomplete="current-password" required></label>
+      <label>Verification code (if enabled) <input name="otp" autocomplete="one-time-code" inputmode="numeric"></label>
+      <p role="alert"></p>
+      <div><button type="button" class="cancel">Cancel</button> <button type="submit">Sign in</button></div>
+    </form>
+  </dialog>
+  <dialog id="maintenance" aria-labelledby="maintenance-title">
+    <div class="shortcuts-header">
+      <h2 id="maintenance-title">Maintenance</h2>
+      <button type="button" class="shortcuts-close" aria-label="Close maintenance"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <div class="maintenance-body">
+      <section>
+        <h3>Preferences</h3>
+        <p>Back up your theme, bookmarks, sidebar widths and both panes’ locations, expanded folders and views. The file includes folder paths.</p>
+        <div class="maintenance-actions">
+          <button id="export-settings">Export preferences</button>
+          <button id="import-settings">Import preferences…</button>
+          <input id="preferences-file" type="file" accept=".json,application/json" hidden>
+        </div>
+        <div id="import-review" hidden>
+          <p></p>
+          <div class="maintenance-actions"><button id="cancel-import">Cancel</button><button id="apply-settings">Replace and reload</button></div>
+        </div>
+        <output id="preferences-message" aria-live="polite"></output>
+      </section>
+      <section>
+        <h3><label>Diagnostic log <input id="log-toggle" type="checkbox" role="switch"></label></h3>
+        <p>Record request timings, status codes and operation outcomes in this window. No names, paths or credentials. Reloading clears the log and turns recording off.</p>
+        <div class="maintenance-actions"><button id="download-log" disabled>Export log</button><button id="clear-log" disabled>Clear</button><span id="log-size">0 / 200 events</span></div>
+      </section>
+      <details id="release-notes">
+        <summary>Release notes <span>0.3.0-48</span></summary>
+        <h4>0.3.0-48</h4><p>Wrap items in their shared parent folder. The name field appears above the selection. Unavailable Wrap and Rename actions are hidden.</p>
+        <h4>0.3.0-47</h4><p>Export and restore preferences, record optional diagnostics and review changes here.</p>
+        <h4>0.3.0-46</h4><p>Create folders inline with Ctrl+Shift+N. Wrap selected files and folders with Ctrl+Cmd+N. Shift+D toggles bookmarks.</p>
+        <h4>0.3.0-45</h4><p>Undo the last rename. Shift+Z hides or restores the entire sidebar.</p>
+        <h4>0.3.0-44</h4><p>Focused rows keep the theme accent when selected.</p>
+        <h4>0.3.0-43</h4><p>Bookmarks moved into both sidebars. Press Shift+X to show or hide them.</p>
+        <h4>0.3.0-42</h4><p>Compare folders, bookmark locations, restore both panes and type to select a name.</p>
+      </details>
+    </div>
+  </dialog>
+  <dialog id="quick-look" aria-labelledby="preview-name">
+    <div class="shortcuts-header">
+      <h2 id="preview-name"></h2>
+      <button type="button" class="shortcuts-close" aria-label="Close preview"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <div class="preview-content" aria-live="polite"></div>
+  </dialog>
+  <dialog id="transfer-history" aria-labelledby="history-title">
+    <div class="shortcuts-header">
+      <h2 id="history-title">Transfer history</h2>
+      <button type="button" class="shortcuts-close" aria-label="Close history"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <p>Last hour · Up to 100 transfers in this session</p>
+    <div class="history-list" aria-live="polite"></div>
+  </dialog>
+  <button type="button" id="resume-progress" hidden>Show transfer progress</button>
+  <dialog id="transfer-progress" aria-labelledby="transfer-title">
+    <h2 id="transfer-title">Transfer in progress</h2>
+    <p class="transfer-item"></p>
+    <progress max="100"></progress>
+    <p class="transfer-detail" aria-live="polite"></p>
+    <p class="transfer-rate" hidden></p>
+    <section class="transfer-conflict" hidden>
+      <p class="conflict-description"></p>
+      <label><input type="checkbox"> Apply to all remaining conflicts</label>
+      <div class="conflict-actions">
+        <button type="button" data-choice="skip">Skip</button>
+        <button type="button" data-choice="rename">Rename</button>
+        <button type="button" data-choice="replace">Replace</button>
+      </div>
+      <p role="alert"></p>
+    </section>
+    <button type="button" class="transfer-cancel" hidden>Cancel</button>
+    <button type="button" class="transfer-close" hidden>Close</button>
+  </dialog>
+  <script type="module" src="app.js"></script>
+</body></html>

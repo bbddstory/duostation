@@ -1,0 +1,25 @@
+const {run}=require('./fixture.cjs');
+run(async ({page,assert,plans,errors,folders})=>{
+await page.goto('http://localhost/');
+const row=name=>page.locator('tr.entry').filter({hasText:name});
+const left=page.locator('.pane').first(), press=k=>page.keyboard.press('Arrow'+k);
+const focused=async (selector,text)=>{await left.locator(selector+'.selected:focus').filter({hasText:text}).waitFor()};
+await row('Source').click();
+await press('Down');await focused('tr','Dest');
+await press('Up');await press('Right');await row('Inner').waitFor();await focused('tr','Source');
+await press('Down');await press('Right');await row('one').waitFor();await focused('tr','Inner');
+await press('Down');await focused('tr','one');
+await press('Left');await focused('tr','Inner');await press('Left');await row('one').waitFor({state:'hidden'});
+await press('Left');await focused('tr','Source');
+await page.keyboard.press('Enter');await press('Down');await page.locator('.rename-input:focus').waitFor();await page.keyboard.press('Escape');
+await left.locator('.tree-row').first().focus();
+await press('Down');await focused('.tree-row','Source');await press('Right');
+await left.locator('.tree-row[data-path="Source/Inner"]').waitFor();
+await press('Down');await focused('.tree-row','Inner');await row('one').waitFor();
+await press('Left');await focused('.tree-row','Source');await press('Left');
+await left.locator('.tree-row[data-path="Source/Inner"]').waitFor({state:'hidden'});
+await press('Down');await focused('.tree-row','Dest');await press('Up');await focused('.tree-row','Source');
+await row('Inner').waitFor();await left.locator('.view-list').click();await row('Inner').click();await press('Right');await focused('tr','Inner');await page.keyboard.press('Control+ArrowDown');await focused('tr','one');await press('Down');await focused('tr','two');
+assert.equal(await left.evaluate(el=>getComputedStyle(el).getPropertyValue('--surface').trim()),'#103b2c');
+assert.deepEqual(errors,[]); console.log('Keyboard and theme checks passed');
+});

@@ -1,0 +1,17 @@
+{
+  "app.js": {
+    "SYNO.SDS.DuoStation.Instance": {
+      "type": "app",
+      "title": "DuoStation",
+      "desc": "Two-pane file manager",
+      "icon": "images/app_{0}.png",
+      "appWindow": "SYNO.SDS.DuoStation.MainWindow",
+      "allowMultiInstance": false,
+      "depend": ["SYNO.SDS.DuoStation.MainWindow"]
+    },
+    "SYNO.SDS.DuoStation.MainWindow": {
+      "type": "lib",
+      "depend": ["SYNO.SDS.AppWindow"]
+    }
+  }
+}

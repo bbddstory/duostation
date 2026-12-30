@@ -1,0 +1,94 @@
+tests/browser/background.cjs
+tests/browser/delete-key.cjs
+Delete checks passed
+tests/browser/embedded.cjs
+tests/browser/expired-session.cjs
+tests/browser/folder-focus.cjs
+Folder shortcuts focus first item
+tests/browser/folders.cjs
+PASS nested folder to collapsed folder
+PASS nested move, cross-pane multiselect copy, preserved expansions, blocked descendant drop
+tests/browser/keys.cjs
+Keyboard and theme checks passed
+tests/browser/list-navigation.cjs
+First/last and column navigation passed
+tests/browser/media-open.cjs
+Embedded media launch passed
+tests/browser/move-cancel.cjs
+Copy and move titles passed
+tests/browser/pane-shortcut.cjs
+Pane shortcuts passed
+tests/browser/pane-tools.cjs
+tests/browser/parent.cjs
+Command+Up/Down passed in both views
+tests/browser/partial-undo.cjs
+tests/browser/reconnect.cjs
+tests/browser/reliability.cjs
+tests/browser/rename.cjs
+Rename focus checks passed
+tests/browser/search-escape.cjs
+Search and close alignment passed
+tests/browser/search-tab.cjs
+Search and close alignment passed
+tests/browser/search.cjs
+Search and close alignment passed
+tests/browser/shift-hints.cjs
+Shift hints passed
+tests/browser/shift-shortcuts.cjs
+Shift shortcuts passed
+tests/browser/shortcuts-dialog.cjs
+Shortcuts dialog passed
+tests/browser/shortcuts-height.cjs
+850 [ 756, 756, 'auto' ]
+779 [ 756, 756, 'auto' ]
+720 [ 706, 756, 'auto' ]
+Shortcuts dialog passed
+tests/browser/shortcuts.cjs
+PASS shortcuts
+tests/browser/sidebar-shift.cjs
+Shift+B passed
+tests/browser/single-pane.cjs
+Shift shortcuts passed
+tests/browser/tabs.cjs
+Pane focus switching passed
+tests/browser/theme-arrows.cjs
+passed
+tests/browser/themes.cjs
+pass
+tests/browser/transfer-local.cjs
+127.0.0.1 - - [29/Dec/2026 12:05:45] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [29/Dec/2026 12:05:45] "GET /style.css HTTP/1.1" 200 -
+127.0.0.1 - - [29/Dec/2026 12:05:45] "GET /app.js HTTP/1.1" 200 -
+127.0.0.1 - - [29/Dec/2026 12:05:45] "GET /duostation-icon.png HTTP/1.1" 200 -
+127.0.0.1 - - [29/Dec/2026 12:05:45] "GET /pane-tools.js HTTP/1.1" 200 -
+127.0.0.1 - - [29/Dec/2026 12:05:45] "GET /history.js HTTP/1.1" 200 -
+127.0.0.1 - - [29/Dec/2026 12:05:45] "GET /session.js HTTP/1.1" 200 -
+127.0.0.1 - - [29/Dec/2026 12:05:45] "GET /layout.js HTTP/1.1" 200 -
+127.0.0.1 - - [29/Dec/2026 12:05:45] "GET /transfers.js HTTP/1.1" 200 -
+127.0.0.1 - - [29/Dec/2026 12:05:45] "GET /themes.js HTTP/1.1" 200 -
+127.0.0.1 - - [29/Dec/2026 12:05:45] "GET /api/roots HTTP/1.1" 200 -
+127.0.0.1 - - [29/Dec/2026 12:05:45] "GET /api/list?root=Left&path= HTTP/1.1" 200 -
+127.0.0.1 - - [29/Dec/2026 12:05:45] "GET /api/list?root=Right&path= HTTP/1.1" 200 -
+127.0.0.1 - - [29/Dec/2026 12:05:45] "GET /api/list?root=Left&path= HTTP/1.1" 200 -
+127.0.0.1 - - [29/Dec/2026 12:05:45] "GET /api/list?root=Right&path= HTTP/1.1" 200 -
+127.0.0.1 - - [29/Dec/2026 12:05:45] "POST /api/preview HTTP/1.1" 200 -
+127.0.0.1 - - [29/Dec/2026 12:05:45] "POST /api/transfer/start HTTP/1.1" 200 -
+127.0.0.1 - - [29/Dec/2026 12:05:45] "GET /api/transfer/status" 200 -
+127.0.0.1 - - [29/Dec/2026 12:05:45] "POST /api/transfer/resolve HTTP/1.1" 200 -
+127.0.0.1 - - [29/Dec/2026 12:05:46] "GET /api/transfer/status" 200 -
+127.0.0.1 - - [29/Dec/2026 12:05:46] "GET /api/list?root=Left&path= HTTP/1.1" 200 -
+127.0.0.1 - - [29/Dec/2026 12:05:46] "GET /api/list?root=Right&path= HTTP/1.1" 200 -
+127.0.0.1 - - [29/Dec/2026 12:05:46] "GET /api/list?root=Right&path= HTTP/1.1" 200 -
+127.0.0.1 - - [29/Dec/2026 12:05:46] "GET /api/list?root=Left&path= HTTP/1.1" 200 -
+127.0.0.1 - - [29/Dec/2026 12:05:46] "POST /api/transfer/start HTTP/1.1" 200 -
+127.0.0.1 - - [29/Dec/2026 12:05:46] "GET /api/transfer/status" 200 -
+127.0.0.1 - - [29/Dec/2026 12:05:46] "POST /api/transfer/resolve HTTP/1.1" 200 -
+127.0.0.1 - - [29/Dec/2026 12:05:47] "GET /api/transfer/status" 200 -
+127.0.0.1 - - [29/Dec/2026 12:05:47] "GET /api/list?root=Left&path= HTTP/1.1" 200 -
+127.0.0.1 - - [29/Dec/2026 12:05:47] "GET /api/list?root=Left&path= HTTP/1.1" 200 -
+127.0.0.1 - - [29/Dec/2026 12:05:47] "GET /api/list?root=Right&path= HTTP/1.1" 200 -
+127.0.0.1 - - [29/Dec/2026 12:05:47] "GET /api/list?root=Right&path= HTTP/1.1" 200 -
+127.0.0.1 - - [29/Dec/2026 12:05:47] "GET /api/list?root=Right HTTP/1.1" 200 -
+127.0.0.1 - - [29/Dec/2026 12:05:47] "GET /api/transfer/history HTTP/1.1" 200 -
+tests/browser/undo.cjs
+Move and undo shortcut passed

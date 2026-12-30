@@ -1,0 +1,18 @@
+{
+  "allowed_roots": [
+    "/volume1/Dune/DuoStation-NAS-Test",
+    "/volumeUSB2/usbshare/DuoStation-USB-Test"
+  ],
+  "file_station_shares": {
+    "/volume1/Dune/DuoStation-NAS-Test": [
+      "Dune",
+      "DuoStation-NAS-Test"
+    ],
+    "/volumeUSB2/usbshare/DuoStation-USB-Test": [
+      "usbshare2",
+      "DuoStation-USB-Test"
+    ]
+  },
+  "https_origin": "https://192.168.1.100:5001",
+  "frame_ancestors": []
+}

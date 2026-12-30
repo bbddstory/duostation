@@ -1,0 +1,24 @@
+const {run}=require('./fixture.cjs');
+run(async ({page,assert,plans,errors,folders})=>{
+await page.goto('http://localhost/');
+const row=name=>page.locator('tr.entry').filter({hasText:name});
+const left=page.locator('.pane').first(), press=k=>page.keyboard.press('Arrow'+k);
+const focused=async (selector,text)=>{await left.locator(selector+'.selected:focus').filter({hasText:text}).waitFor()};
+const right=page.locator('.pane').last();
+await row('Source').click();await page.keyboard.press('/');
+const search=left.getByRole('searchbox',{name:'Search current folder'});await search.waitFor({state:'visible'});
+assert.equal(await search.evaluate(e=>e===document.activeElement),true);
+await search.fill('dEs');assert.equal(await left.locator('tr.entry').count(),1);assert.ok((await left.locator('tr.entry').innerText()).includes('Dest'));
+assert.equal(await right.locator('tr.entry').count(),1);
+await search.press('ArrowDown');await focused('tr','Dest');
+await page.keyboard.press('/');await search.fill('absent');assert.equal(await left.locator('tr.entry').count(),0);
+await search.press('Escape');assert.equal(await left.locator('tr.entry').count(),2);
+await left.locator('.view-list').click();await page.keyboard.press('/');await search.fill('Source');assert.equal(await left.locator('tr.entry').count(),1);
+await search.press('ArrowDown');await page.keyboard.press('Meta+ArrowDown');await row('Inner').waitFor();assert.equal(await search.inputValue(),'');
+await page.keyboard.press('Shift+/');const dialog=page.locator('#shortcuts-dialog');await dialog.waitFor({state:'visible'});
+const alignment=await dialog.locator('.shortcuts-close').evaluate(el=>{const a=el.getBoundingClientRect(),b=el.querySelector('svg').getBoundingClientRect();return Math.abs((a.top+a.bottom-b.top-b.bottom)/2)});
+assert.ok(alignment<1);assert.equal(await dialog.getByText('Search current folder').count(),1);
+await dialog.locator('.shortcuts-close').click();
+const overflow=await page.locator('.toolbar').evaluateAll(a=>a.map(n=>[n.scrollWidth,n.clientWidth]));assert.ok(overflow.every(([x,y])=>x<=y));
+assert.deepEqual(errors,[]);console.log('Search and close alignment passed');
+});

@@ -1,0 +1,43 @@
+#!/bin/sh
+PACKAGE="${SYNOPKG_PKGNAME:-DuoStation}"
+INSTALL_DIR="/var/packages/$PACKAGE/target"
+HOME_DIR="/var/packages/$PACKAGE/home"
+PID_FILE="$HOME_DIR/server.pid"
+LOG_FILE="$HOME_DIR/server.log"
+PYTHON=""
+for candidate in \
+  /var/packages/Python3.9/target/bin/python3 \
+  /var/packages/Python3.9/target/usr/local/bin/python3 \
+  /var/packages/Python3/target/usr/local/bin/python3 \
+  /usr/bin/python3
+do
+  if [ -x "$candidate" ]; then
+    PYTHON="$candidate"
+    break
+  fi
+done
+
+case "$1" in
+  start)
+    [ -f "$PID_FILE" ] && kill -0 "$(cat "$PID_FILE")" 2>/dev/null && exit 0
+    mkdir -p "$HOME_DIR"
+    if [ -z "$PYTHON" ]; then
+      echo "Python 3 was not found. Install Python 3.9 from Package Center." >>"$LOG_FILE"
+      exit 1
+    fi
+    "$PYTHON" -u "$INSTALL_DIR/app/server.py" --config "$INSTALL_DIR/config.json" --host 0.0.0.0 --port 8310 >>"$LOG_FILE" 2>&1 &
+    echo $! > "$PID_FILE"
+    sleep 1
+    if ! kill -0 "$(cat "$PID_FILE")" 2>/dev/null; then
+      rm -f "$PID_FILE"
+      exit 1
+    fi
+    ;;
+  stop)
+    [ -f "$PID_FILE" ] && kill "$(cat "$PID_FILE")" 2>/dev/null || true
+    rm -f "$PID_FILE"
+    ;;
+  status)
+    [ -f "$PID_FILE" ] && kill -0 "$(cat "$PID_FILE")" 2>/dev/null
+    ;;
+esac

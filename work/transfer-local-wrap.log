@@ -1,0 +1,55 @@
+127.0.0.1 - - [29/Dec/2026 18:34:08] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [29/Dec/2026 18:34:08] "GET /duostation-icon.png HTTP/1.1" 200 -
+127.0.0.1 - - [29/Dec/2026 18:34:08] "GET /style.css HTTP/1.1" 200 -
+127.0.0.1 - - [29/Dec/2026 18:34:08] "GET /app.js HTTP/1.1" 200 -
+127.0.0.1 - - [29/Dec/2026 18:34:08] "GET /session.js HTTP/1.1" 200 -
+127.0.0.1 - - [29/Dec/2026 18:34:08] "GET /management.js HTTP/1.1" 200 -
+127.0.0.1 - - [29/Dec/2026 18:34:08] "GET /comparison.js HTTP/1.1" 200 -
+127.0.0.1 - - [29/Dec/2026 18:34:08] "GET /layout.js HTTP/1.1" 200 -
+127.0.0.1 - - [29/Dec/2026 18:34:08] "GET /history.js HTTP/1.1" 200 -
+127.0.0.1 - - [29/Dec/2026 18:34:08] "GET /pane-tools.js HTTP/1.1" 200 -
+127.0.0.1 - - [29/Dec/2026 18:34:08] "GET /transfers.js HTTP/1.1" 200 -
+127.0.0.1 - - [29/Dec/2026 18:34:08] "GET /themes.js HTTP/1.1" 200 -
+127.0.0.1 - - [29/Dec/2026 18:34:08] "GET /api/roots HTTP/1.1" 200 -
+127.0.0.1 - - [29/Dec/2026 18:34:08] "GET /api/list?root=Left&path= HTTP/1.1" 200 -
+127.0.0.1 - - [29/Dec/2026 18:34:08] "GET /api/list?root=Right&path= HTTP/1.1" 200 -
+127.0.0.1 - - [29/Dec/2026 18:34:08] "GET /api/list?root=Right&path= HTTP/1.1" 200 -
+127.0.0.1 - - [29/Dec/2026 18:34:08] "GET /api/list?root=Left&path= HTTP/1.1" 200 -
+127.0.0.1 - - [29/Dec/2026 18:34:08] "POST /api/rename HTTP/1.1" 200 -
+127.0.0.1 - - [29/Dec/2026 18:34:08] "GET /api/list?root=Left&path= HTTP/1.1" 200 -
+127.0.0.1 - - [29/Dec/2026 18:34:08] "GET /api/list?root=Left&path= HTTP/1.1" 200 -
+127.0.0.1 - - [29/Dec/2026 18:34:08] "POST /api/rename HTTP/1.1" 200 -
+127.0.0.1 - - [29/Dec/2026 18:34:08] "GET /api/list?root=Left&path= HTTP/1.1" 200 -
+127.0.0.1 - - [29/Dec/2026 18:34:08] "GET /api/list?root=Left&path= HTTP/1.1" 200 -
+127.0.0.1 - - [29/Dec/2026 18:34:08] "POST /api/preview HTTP/1.1" 200 -
+127.0.0.1 - - [29/Dec/2026 18:34:08] "POST /api/transfer/start HTTP/1.1" 200 -
+127.0.0.1 - - [29/Dec/2026 18:34:08] "GET /api/transfer/status" 200 -
+127.0.0.1 - - [29/Dec/2026 18:34:08] "POST /api/transfer/resolve HTTP/1.1" 200 -
+127.0.0.1 - - [29/Dec/2026 18:34:09] "GET /api/transfer/status" 200 -
+127.0.0.1 - - [29/Dec/2026 18:34:09] "GET /api/list?root=Left&path= HTTP/1.1" 200 -
+127.0.0.1 - - [29/Dec/2026 18:34:09] "GET /api/list?root=Left&path= HTTP/1.1" 200 -
+127.0.0.1 - - [29/Dec/2026 18:34:09] "GET /api/list?root=Right&path= HTTP/1.1" 200 -
+127.0.0.1 - - [29/Dec/2026 18:34:09] "GET /api/list?root=Right&path= HTTP/1.1" 200 -
+127.0.0.1 - - [29/Dec/2026 18:34:09] "POST /api/transfer/start HTTP/1.1" 200 -
+127.0.0.1 - - [29/Dec/2026 18:34:09] "GET /api/transfer/status" 200 -
+127.0.0.1 - - [29/Dec/2026 18:34:09] "POST /api/transfer/resolve HTTP/1.1" 200 -
+127.0.0.1 - - [29/Dec/2026 18:34:10] "GET /api/transfer/status" 200 -
+127.0.0.1 - - [29/Dec/2026 18:34:10] "GET /api/list?root=Left&path= HTTP/1.1" 200 -
+127.0.0.1 - - [29/Dec/2026 18:34:10] "GET /api/list?root=Right&path= HTTP/1.1" 200 -
+127.0.0.1 - - [29/Dec/2026 18:34:10] "GET /api/list?root=Right&path= HTTP/1.1" 200 -
+127.0.0.1 - - [29/Dec/2026 18:34:10] "GET /api/list?root=Left&path= HTTP/1.1" 200 -
+127.0.0.1 - - [29/Dec/2026 18:34:10] "GET /api/list?root=Right HTTP/1.1" 200 -
+127.0.0.1 - - [29/Dec/2026 18:34:10] "GET /api/transfer/history HTTP/1.1" 200 -
+127.0.0.1 - - [29/Dec/2026 18:34:10] "POST /api/mkdir HTTP/1.1" 200 -
+127.0.0.1 - - [29/Dec/2026 18:34:10] "POST /api/transfer/start HTTP/1.1" 200 -
+127.0.0.1 - - [29/Dec/2026 18:34:10] "GET /api/transfer/status" 200 -
+127.0.0.1 - - [29/Dec/2026 18:34:10] "GET /api/list?root=Left&path= HTTP/1.1" 200 -
+127.0.0.1 - - [29/Dec/2026 18:34:10] "GET /api/list?root=Left&path= HTTP/1.1" 200 -
+127.0.0.1 - - [29/Dec/2026 18:34:10] "GET /api/list?root=Left HTTP/1.1" 200 -
+127.0.0.1 - - [29/Dec/2026 18:34:10] "GET /api/list?root=Left&path=New%20project HTTP/1.1" 200 -
+127.0.0.1 - - [29/Dec/2026 18:34:10] "POST /api/transfer/start HTTP/1.1" 200 -
+127.0.0.1 - - [29/Dec/2026 18:34:10] "GET /api/transfer/status" 200 -
+127.0.0.1 - - [29/Dec/2026 18:34:10] "GET /api/list?root=Left&path= HTTP/1.1" 200 -
+127.0.0.1 - - [29/Dec/2026 18:34:10] "GET /api/list?root=Left&path= HTTP/1.1" 200 -
+127.0.0.1 - - [29/Dec/2026 18:34:10] "GET /api/list?root=Right&path= HTTP/1.1" 200 -
+127.0.0.1 - - [29/Dec/2026 18:34:10] "GET /api/list?root=Right&path= HTTP/1.1" 200 -

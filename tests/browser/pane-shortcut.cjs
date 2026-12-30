@@ -1,0 +1,24 @@
+const {run}=require('./fixture.cjs');
+run(async ({page,assert,plans,errors,folders})=>{
+await page.goto('http://localhost/');
+const row=name=>page.locator('tr.entry').filter({hasText:name});
+const left=page.locator('.pane').first(), press=k=>page.keyboard.press('Arrow'+k);
+const focused=async (selector,text)=>{await left.locator(selector+'.selected:focus').filter({hasText:text}).waitFor()};
+const right=page.locator('.pane').last();
+await row('Source').click();
+await page.keyboard.press('Control+Shift+ArrowRight');await focused('tr','Source');
+await page.keyboard.press('Shift+ArrowDown');assert.equal(await left.locator('tr.selected').count(),2);
+await page.keyboard.press('Shift+ArrowUp');assert.equal(await left.locator('tr.selected').count(),1);
+await row('Dest').click({modifiers:['Shift']});assert.equal(await left.locator('tr.selected').count(),2);
+await row('Dest').click({modifiers:['Control']});assert.equal(await left.locator('tr.selected').count(),1);
+await row('Source').click();await page.keyboard.press('Shift+BracketRight');
+assert.equal(await right.locator('tr.selected:focus').count(),1);
+assert.ok((await right.locator('tr.selected').innerText()).includes('Target'));
+await page.keyboard.press('Shift+BracketLeft');await focused('tr','Source');
+await left.locator('.tree-row.selected').focus();await page.keyboard.press('Shift+BracketRight');
+assert.equal(await right.locator('.tree-row.selected:focus').count(),1);
+await page.keyboard.press('Shift+BracketLeft');assert.equal(await left.locator('.tree-row.selected:focus').count(),1);
+await row('Source').click();await page.keyboard.press('Enter');await page.locator('.rename-input:focus').waitFor();
+await page.keyboard.press('Shift+BracketRight');assert.equal(await page.locator('.rename-input:focus').count(),1);
+assert.deepEqual(errors,[]);console.log('Pane shortcuts passed');
+});

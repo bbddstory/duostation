@@ -1,0 +1,24 @@
+#!/bin/sh
+PACKAGE=nas-file-manager
+INSTALL_DIR="/var/packages/$PACKAGE/target"
+HOME_DIR="/var/packages/$PACKAGE/home"
+PID_FILE="$HOME_DIR/server.pid"
+LOG_FILE="$HOME_DIR/server.log"
+PYTHON="/var/packages/Python3/target/usr/local/bin/python3"
+[ -x "$PYTHON" ] || PYTHON="/usr/bin/python3"
+
+case "$1" in
+  start)
+    [ -f "$PID_FILE" ] && kill -0 "$(cat "$PID_FILE")" 2>/dev/null && exit 0
+    mkdir -p "$HOME_DIR"
+    "$PYTHON" "$INSTALL_DIR/app/server.py" --config "$INSTALL_DIR/config.json" --host 0.0.0.0 --port 8310 >>"$LOG_FILE" 2>&1 &
+    echo $! > "$PID_FILE"
+    ;;
+  stop)
+    [ -f "$PID_FILE" ] && kill "$(cat "$PID_FILE")" 2>/dev/null || true
+    rm -f "$PID_FILE"
+    ;;
+  status)
+    [ -f "$PID_FILE" ] && kill -0 "$(cat "$PID_FILE")" 2>/dev/null
+    ;;
+esac
