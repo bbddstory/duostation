@@ -38,18 +38,24 @@
   <dialog id="themes-dialog" aria-labelledby="themes-title">
     <div class="shortcuts-header"><h2 id="themes-title">Themes</h2><button type="button" class="shortcuts-close" aria-label="Close themes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
     <div class="theme-grid" role="radiogroup" aria-labelledby="themes-title">
-      <label><input type="radio" name="theme" value="dsm">DSM</label>
-      <label><input type="radio" name="theme" value="sand">Wild Sand</label>
-      <label><input type="radio" name="theme" value="travertine">Travertine</label>
-      <label><input type="radio" name="theme" value="linen">Linen</label>
-      <label><input type="radio" name="theme" value="koi">Koi</label>
-      <label><input type="radio" name="theme" value="citron">Citron</label>
-      <label><input type="radio" name="theme" value="bauhaus">Bauhaus</label>
-      <label><input type="radio" name="theme" value="alone">Alone</label>
-      <label><input type="radio" name="theme" value="flcl">FLCL</label>
-      <label><input type="radio" name="theme" value="forest">Forest</label>
-      <label><input type="radio" name="theme" value="crimson">Crimson</label>
-      <label><input type="radio" name="theme" value="midnight">Midnight</label>
+      <label><input type="radio" name="theme" value="dsm"><span data-theme="dsm">DSM</span></label>
+      <label><input type="radio" name="theme" value="sand"><span data-theme="sand">Wild Sand</span></label>
+      <label><input type="radio" name="theme" value="travertine"><span data-theme="travertine">Travertine</span></label>
+      <label><input type="radio" name="theme" value="linen"><span data-theme="linen">Linen</span></label>
+      <label><input type="radio" name="theme" value="koi"><span data-theme="koi">Koi</span></label>
+      <label><input type="radio" name="theme" value="citron"><span data-theme="citron">Citron</span></label>
+      <label><input type="radio" name="theme" value="bauhaus"><span data-theme="bauhaus">Bauhaus</span></label>
+      <label><input type="radio" name="theme" value="alone"><span data-theme="alone">Alone</span></label>
+      <label><input type="radio" name="theme" value="flcl"><span data-theme="flcl">FLCL</span></label>
+      <label><input type="radio" name="theme" value="forest"><span data-theme="forest">Forest</span></label>
+      <label><input type="radio" name="theme" value="crimson"><span data-theme="crimson">Crimson</span></label>
+      <label><input type="radio" name="theme" value="midnight"><span data-theme="midnight">Midnight</span></label>
+      <label><input type="radio" name="theme" value="dracula"><span data-theme="dracula">Dracula</span></label>
+      <label><input type="radio" name="theme" value="gruvbox"><span data-theme="gruvbox">Gruvbox Dark</span></label>
+      <label><input type="radio" name="theme" value="phosphor"><span data-theme="phosphor">Phosphor</span></label>
+
+      <label><input type="radio" name="theme" value="terminal-muted"><span data-theme="terminal-muted">Terminal Muted</span></label>
+
     </div>
   </dialog>
   <template id="theme-preview">
@@ -76,8 +82,7 @@
     <div class="shortcuts-header"><h2 id="shortcuts-title">Keyboard shortcuts</h2><button type="button" class="shortcuts-close" aria-label="Close keyboard shortcuts" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
     <div class="shortcuts-content">
       <section><h3>Views and panes</h3><dl>
-        <div><dt>Detailed view</dt><dd><kbd>Shift</kbd><span>+</span><kbd>1</kbd></dd></div>
-        <div><dt>List view</dt><dd><kbd>Shift</kbd><span>+</span><kbd>2</kbd></dd></div>
+        <div><dt>Toggle file view</dt><dd><kbd>Shift</kbd><span>+</span><kbd>V</kbd></dd></div>
         <div><dt>Even split</dt><dd><kbd>Shift</kbd><span>+</span><kbd>E</kbd></dd></div>
         <div><dt>Single pane</dt><dd><kbd>Shift</kbd><span>+</span><kbd>S</kbd></dd></div>
         <div><dt>Refresh both panes</dt><dd><kbd>Shift</kbd><span>+</span><kbd>R</kbd></dd></div>
@@ -174,7 +179,9 @@
         <div class="maintenance-actions"><button id="download-log" disabled>Export log</button><button id="clear-log" disabled>Clear</button><span id="log-size">0 / 200 events</span></div>
       </section>
       <details id="release-notes">
-        <summary>Release notes <span>0.3.0-48</span></summary>
+        <summary>Release notes <span>0.3.0-50</span></summary>
+        <h4>0.3.0-50</h4><p>Added terminal themes, bundled theme fonts and improved keyboard shortcuts.</p>
+        <h4>0.3.0-49</h4><p>Added Alone, FLCL and Travertine themes and improved theme previews.</p>
         <h4>0.3.0-48</h4><p>Wrap items in their shared parent folder. The name field appears above the selection. Unavailable Wrap and Rename actions are hidden.</p>
         <h4>0.3.0-47</h4><p>Export and restore preferences, record optional diagnostics and review changes here.</p>
         <h4>0.3.0-46</h4><p>Create folders inline with Ctrl+Shift+N. Wrap selected files and folders with Ctrl+Cmd+N. Shift+D toggles bookmarks.</p>

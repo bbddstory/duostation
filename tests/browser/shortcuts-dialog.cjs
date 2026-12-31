@@ -17,7 +17,7 @@ await page.keyboard.press('Shift+/');
 const dialog=page.locator('#shortcuts-dialog');
 await dialog.waitFor({state:'visible'});
 assert.equal(await dialog.locator('h2').innerText(),'Keyboard shortcuts');
-assert.equal(await dialog.locator('dt').count(),45);
+assert.equal(await dialog.locator('dt').count(),44);
 await page.keyboard.press('Escape');assert.equal(await dialog.isVisible(),false);
 await focused('tr','Source');
 await page.keyboard.press('Shift+/');await dialog.waitFor({state:'visible'});await dialog.locator('.shortcuts-close').click();

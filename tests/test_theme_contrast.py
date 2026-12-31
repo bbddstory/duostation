@@ -12,8 +12,8 @@ def luminance(value):
 class ThemeTests(unittest.TestCase):
     def test_theme_contrast(self):
         css = (Path(__file__).resolve().parents[1]/'app/web/style.css').read_text()
-        themes = re.findall(r'\[data-theme="(\w+)"\] \{([^}]+)', css)
-        self.assertEqual(len(themes), 9)
+        themes = re.findall(r'\[data-theme="([\w-]+)"\] \{([^}]+)', css)
+        self.assertEqual(len(themes), 16)
         for name, body in themes:
             colors = dict(re.findall(r'--([\w-]+): (#[\da-fA-F]{6})', body))
             colors['white'] = '#ffffff'

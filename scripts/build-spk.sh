@@ -30,7 +30,7 @@ cp "$ROOT/spk/PACKAGE_ICON.PNG" "$STAGE/PACKAGE_ICON.PNG"
 cp "$ROOT/spk/PACKAGE_ICON_256.PNG" "$STAGE/PACKAGE_ICON_256.PNG"
 mkdir -p "$STAGE/package/app/web"
 cp "$ROOT/app/server.py" "$ROOT/app/filestation.py" "$STAGE/package/app/"
-cp "$ROOT/app/web/"* "$STAGE/package/app/web/"
+cp -R "$ROOT/app/web/." "$STAGE/package/app/web/"
 cp "$CONFIG" "$STAGE/package/config.json"
 if [ "$MODE" = "dsm-trial" ]; then
   cp -R "$ROOT/spk/dsm-ui" "$STAGE/package/ui"

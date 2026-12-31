@@ -23,10 +23,10 @@ await page.evaluate(()=>localStorage.setItem('duostation.theme','mirage'));
 await page.reload();
 await page.waitForSelector('.entry');
 assert.equal(await page.locator('html').getAttribute('data-theme'),'forest');
-assert.equal(await page.locator('.theme-grid input').count(),12);
+assert.equal(await page.locator('.theme-grid input').count(),16);
 await page.keyboard.press('Shift+t');
 await page.waitForSelector('#themes-dialog[open]');
-for(const id of ['dsm','koi','citron','crimson','sand','midnight','linen','bauhaus','forest','alone','flcl','travertine']){
+for(const id of ['dsm','koi','citron','crimson','sand','midnight','linen','bauhaus','forest','alone','flcl','travertine','terminal-muted','dracula','gruvbox','phosphor']){
  await page.locator('input[value="'+id+'"]').check();
  assert.equal(await page.locator('html').getAttribute('data-theme'),id);
  await page.keyboard.press('Escape');

@@ -36,7 +36,10 @@ class PackageTests(unittest.TestCase):
                     for path in config['allowed_roots']:
                         self.assertEqual(path.endswith('-Test'), restricted)
                         self.assertIn(path, config['file_station_shares'])
-                    for name in ['app.js','session.js','themes.js','history.js','pane-tools.js','management.js','maintenance.js','diagnostics.js','preferences.js','comparison.js','layout.js','transfers.js','style.css']:
+                    for name in ['app.js','session.js','themes.js','history.js','pane-tools.js','management.js','maintenance.js','diagnostics.js','preferences.js','comparison.js','layout.js','transfers.js','style.css','fonts.css']:
                         self.assertIn('app/web/' + name, package.getnames())
+                    fonts = [name for name in package.getnames() if name.startswith('app/web/fonts/')]
+                    self.assertTrue(any(name.endswith('.woff2') for name in fonts))
+                    self.assertTrue(any(name.endswith('-OFL.txt') for name in fonts))
                     self.assertNotIn('app/session_relay.py', package.getnames())
                     self.assertNotIn('app/web/dsm-session-test.js', package.getnames())

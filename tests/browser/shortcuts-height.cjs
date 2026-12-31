@@ -9,7 +9,7 @@ await page.keyboard.press('Shift+/');
 const dialog=page.locator('#shortcuts-dialog');
 await dialog.waitFor({state:'visible'});
 assert.equal(await dialog.locator('h2').innerText(),'Keyboard shortcuts');
-assert.equal(await dialog.locator('dt').count(),45);
+assert.equal(await dialog.locator('dt').count(),44);
 for (const height of [850,779,720]) {
   await page.setViewportSize({width:1500,height});
   const dims=await dialog.evaluate(d=>[d.clientHeight,d.scrollHeight,getComputedStyle(d).overflowY]);

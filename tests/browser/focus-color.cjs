@@ -4,7 +4,7 @@ run(async ({page, assert}) => {
   const left = page.locator('.pane').first();
   await left.locator('.tree-row.selected').waitFor();
   const themes = await page.locator('#themes-dialog input').evaluateAll(inputs => inputs.map(input => input.value));
-  assert.equal(themes.length, 9);
+  assert.equal(themes.length, 16);
   for (const theme of themes) {
     const accent = await page.evaluate(theme => {
       const root = document.documentElement;

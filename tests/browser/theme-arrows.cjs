@@ -23,10 +23,10 @@ await page.evaluate(()=>localStorage.setItem('duostation.theme','mirage'));
 await page.reload();
 await page.waitForSelector('.entry');
 assert.equal(await page.locator('html').getAttribute('data-theme'),'forest');
-assert.equal(await page.locator('.theme-grid input').count(),12);
+assert.equal(await page.locator('.theme-grid input').count(),16);
 await page.keyboard.press('Shift+t');
 await page.waitForSelector('#themes-dialog[open]');
-for(const [width,steps] of [[1200,['Right:sand','Right:sand','Down:bauhaus','Left:linen','Up:forest']],[600,['Down:midnight','Up:forest']],[400,['Down:sand','Up:forest','Down:sand']]]){
+for(const [width,steps] of [[1200,['Right:crimson','Right:midnight','Down:terminal-muted','Left:phosphor','Up:crimson']],[600,['Down:dracula','Up:crimson']],[400,['Down:midnight','Up:crimson','Down:midnight']]]){
  await page.setViewportSize({width,height:520});
  for(const pair of steps){
   const [key,id]=pair.split(':');
@@ -39,7 +39,7 @@ await page.keyboard.press('Enter');
 assert(!await page.locator('#themes-dialog').isVisible());
 await page.reload();
 await page.waitForSelector('.entry');
-assert.equal(await page.locator('html').getAttribute('data-theme'),'sand');
+assert.equal(await page.locator('html').getAttribute('data-theme'),'midnight');
 assert.deepEqual(errors,[]);
 console.log('passed');
 } finally {await browser.close()}

@@ -1,6 +1,6 @@
 package="DuoStation"
 install_replace_packages="nas-file-manager"
-version="0.3.0-48"
+version="0.3.0-50"
 displayname="DuoStation"
 description="Two-pane file browser with copy, move and rename for approved folders."
 arch="noarch"

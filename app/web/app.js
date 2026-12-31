@@ -396,6 +396,7 @@ document.addEventListener('keydown', event => {
   let toggleDialog;
   if (event.shiftKey && !event.ctrlKey && !event.metaKey) {
     if (event.code === 'KeyT' || event.key === 'T') toggleDialog = themesDialog;
+    if (event.code === 'KeyH' || event.key === 'H') toggleDialog = document.querySelector('#transfer-history');
     if (event.code === 'Comma' || event.key === '<') toggleDialog = document.querySelector('#maintenance');
     if (event.code === 'Slash' || event.key === '?') toggleDialog = shortcutsDialog;
   }
@@ -421,15 +422,25 @@ document.addEventListener('keydown', event => {
     if (!event.repeat) {
       closeMenu();
       document.body.classList.remove('show-shortcut-hints');
-      toggleDialog.showModal();
+      if (toggleDialog.id === 'transfer-history') showHistory();
+      else toggleDialog.showModal();
       if (toggleDialog === themesDialog) themesDialog.querySelector('input:checked').focus();
     }
     return;
   }
+  if (event.shiftKey && !event.ctrlKey && !event.metaKey && event.code === 'KeyV') {
+    event.preventDefault();
+    event.stopPropagation();
+    if (!event.repeat) {
+      const mode = pane.node.querySelector('.file-scroll').classList.contains('list-view') ? '.view-detailed' : '.view-list';
+      pane.node.querySelector(mode).click();
+    }
+    return;
+  }
   if (event.shiftKey && !event.ctrlKey && !event.metaKey) {
-    const shortcut = {'Digit1':'.view-detailed', 'Digit2':'.view-list',
+    const shortcut = {
       'KeyR':'.refresh', 'KeyE':'.reset-pane-widths', 'KeyS':'.single-pane-toggle', 'Period':'.dotfiles-toggle',
-      'KeyH':'.history-toggle', 'KeyZ':'.sidebar-toggle', 'KeyX':'.bookmark-button', 'KeyD':'.bookmark-add'}[event.code];
+      'KeyZ':'.sidebar-toggle', 'KeyX':'.bookmark-button', 'KeyD':'.bookmark-add'}[event.code];
     if (shortcut) {
       event.preventDefault();
       event.stopPropagation();
@@ -1037,7 +1048,7 @@ function makePane(roots, index) {
     load(pane);
   });
   const detailed = views.querySelector('.view-detailed'), list = views.querySelector('.view-list');
-  for (const [button, key] of [[detailed, '1'], [list, '2'], [reset, 'E'], [single, 'S'],
+  for (const [button, key] of [[reset, 'E'], [single, 'S'],
     [node.querySelector('.refresh'), 'R'], [node.querySelector('.sidebar-toggle'), 'Z'], [node.querySelector('.bookmark-button'), 'X']]) button.dataset.shortcutHint = key;
   const updateListRows = () => {
     if (!scroll.classList.contains('list-view')) return;
@@ -1045,8 +1056,16 @@ function makePane(roots, index) {
     const height = scroll.clientHeight - parseFloat(style.paddingTop) - parseFloat(style.paddingBottom);
     pane.body.style.setProperty('--list-rows', Math.max(1, Math.floor(height / 32)));
   };
+  const updateViewHint = isList => {
+    for (const button of [detailed, list]) {
+      const isTarget = button === (isList ? detailed : list);
+      if (isTarget) button.dataset.shortcutHint = 'V';
+      else delete button.dataset.shortcutHint;
+    }
+  };
   const setView = mode => {
     const isList = mode === 'list';
+    updateViewHint(isList);
     scroll.classList.toggle('list-view', isList);
     detailed.setAttribute('aria-pressed', String(!isList));
     list.setAttribute('aria-pressed', String(isList));
@@ -1064,6 +1083,7 @@ function makePane(roots, index) {
     detailed.setAttribute('aria-pressed', 'false');
     list.setAttribute('aria-pressed', 'true');
   }
+  updateViewHint(scroll.classList.contains('list-view'));
   new ResizeObserver(updateListRows).observe(scroll);
   const locationField = document.createElement('div');
   locationField.className = 'location-field';
